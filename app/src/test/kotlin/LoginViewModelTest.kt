@@ -56,13 +56,14 @@ class LoginViewModelTest {
     }
 
     @Test
-    fun login_withInvalidEmail_noDogSymbol() {
+    fun login_withInvalidEmail_noAtSymbol() {
         underTest.login("invalidemail", "password")
         assertEquals(
             LoginScreenState.EmailValidationError,
             underTest.state.value
         )
     }
+
     @Test
     fun login_withInvalidEmail_hasProhibitedSymbols() {
         underTest.login("invalidemail@some\\\\symbols", "password")
@@ -80,7 +81,7 @@ class LoginViewModelTest {
             LoginScreenState.Loading,
             underTest.state.value
         )
-        testDispatcher.scheduler.advanceTimeBy(3100)
+        testDispatcher.scheduler.advanceTimeBy(3050)
         assertEquals(
             LoginScreenState.Success,
             underTest.state.value
