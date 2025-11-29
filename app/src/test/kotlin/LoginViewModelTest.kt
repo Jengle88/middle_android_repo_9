@@ -81,7 +81,7 @@ class LoginViewModelTest {
             LoginScreenState.Loading,
             underTest.state.value
         )
-        testDispatcher.scheduler.advanceTimeBy(3050)
+        testDispatcher.scheduler.advanceUntilIdle()
         assertEquals(
             LoginScreenState.Success,
             underTest.state.value
